@@ -7,16 +7,15 @@
  * For more information, please refer to: https://www.nocobase.com/agreement.
  */
 
-import { Input } from 'antd';
 import React from 'react';
-import _ from 'lodash';
 import { largeField, EditableItemModel } from '@nocobase/flow-engine';
 import { FieldModel } from '../base';
+import { StableTextArea } from './StableTextInput';
 
 @largeField()
 export class TextareaFieldModel extends FieldModel {
   render() {
-    return <Input.TextArea {...this.props} />;
+    return <StableTextArea {...this.props} />;
   }
 }
 

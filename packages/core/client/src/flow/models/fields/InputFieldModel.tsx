@@ -8,14 +8,14 @@
  */
 
 import { EditableItemModel, FilterableItemModel, tExpr } from '@nocobase/flow-engine';
-import { Input } from 'antd';
 import React from 'react';
 import { customAlphabet as Alphabet } from 'nanoid';
 import { FieldModel } from '../base';
+import { StableInput } from './StableTextInput';
 
 export class InputFieldModel extends FieldModel {
   render() {
-    return <Input {...this.props} />;
+    return <StableInput {...this.props} />;
   }
 }
 
