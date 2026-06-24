@@ -26,7 +26,6 @@ import { createGlobalStyle } from 'antd-style';
 import useUploadStyle from 'antd/es/upload/style';
 import cls from 'classnames';
 import { saveAs } from 'file-saver';
-import { filesize } from 'filesize';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import LightBox from 'react-image-lightbox';
@@ -49,6 +48,13 @@ import {
 } from './shared';
 import { useStyles } from './style';
 import type { ComposedUpload, DraggerProps, DraggerV2Props, UploadProps } from './type';
+
+const filesizeModule = require('filesize');
+
+const formatFilesize = ((filesizeModule as any).filesize || (filesizeModule as any).default || filesizeModule) as (
+  size: number,
+  options?: any,
+) => string;
 
 const LightBoxGlobalStyle = createGlobalStyle`
   .ReactModal__Overlay.ReactModal__Overlay--after-open {
@@ -330,7 +336,7 @@ Upload.ReadPretty = ReadPretty;
 function useSizeHint(size: number) {
   const s = size ?? FILE_SIZE_LIMIT_DEFAULT;
   const { t, i18n } = useTranslation();
-  const sizeString = filesize(s, { base: 2, standard: 'jedec', locale: i18n.language });
+  const sizeString = formatFilesize(s, { base: 2, standard: 'jedec', locale: i18n.language });
   return s !== 0 ? t('File size should not exceed {{size}}.', { size: sizeString }) : '';
 }
 

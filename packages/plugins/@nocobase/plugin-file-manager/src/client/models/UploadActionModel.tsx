@@ -12,18 +12,23 @@ import { ActionModel, ActionSceneEnum, Icon, usePlugin, useRequest } from '@noco
 import { escapeT, useFlowContext } from '@nocobase/flow-engine';
 import { Button, Upload } from 'antd';
 import { UploadFile } from 'antd/es/upload/interface';
-import { filesize } from 'filesize';
 import match from 'mime-match';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import FileManagerPlugin from '../';
 
+const filesizeModule = require('filesize');
+
 const FILE_SIZE_LIMIT_DEFAULT = 1024 * 1024 * 20;
+const formatFilesize = ((filesizeModule as any).filesize || (filesizeModule as any).default || filesizeModule) as (
+  size: number,
+  options?: any,
+) => string;
 
 function useSizeHint(size: number) {
   const s = size ?? FILE_SIZE_LIMIT_DEFAULT;
   const { t, i18n } = useTranslation();
-  const sizeString = filesize(s, { base: 2, standard: 'jedec', locale: i18n.language });
+  const sizeString = formatFilesize(s, { base: 2, standard: 'jedec', locale: i18n.language });
 
   return s !== 0 ? t('File size should not exceed {{size}}.', { size: sizeString }) : '';
 }
